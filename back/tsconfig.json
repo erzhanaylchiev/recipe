@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    // --- FILE STRUCTURE ---
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // --- MODULE SYSTEM (Node + ESM) ---
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "ES2020",
+    "types": ["node"],
+
+    // --- BUILD OUTPUT ---
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // --- STRICTNESS ---
+    "strict": true,
+    "skipLibCheck": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+
+    // --- JSX (не мешает Node, но ладно) ---
+    "jsx": "react-jsx",
+
+    // --- EXTRA ---
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force"
+  },
+
+  "include": ["src"],
+
+  // ❗ ВАЖНО:
+  // Исключаем prisma.config.js (иначе TS ругается!)
+  "exclude": ["prisma/prisma.config.js"]
+}
